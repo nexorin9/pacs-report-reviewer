@@ -1,0 +1,143 @@
+{
+  "reviews": [
+    {
+      "session_id": "REV00002",
+      "report_id": "RPT00002",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-04-04T10:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "high",
+          "description": "描述提到大片状影、边界模糊、肋膈角变钝，提示炎症或胸腔积液，结论为陈旧性结核"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00003",
+      "report_id": "RPT00003",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-04-04T23:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到右肺门肿块、分叶状、支气管狭窄、纵隔淋巴结肿大，结论为陈旧性病变"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00004",
+      "report_id": "RPT00004",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-10T21:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到椎体形态不规则、多发异常信号、增强不均匀强化、椎旁软组织肿胀，结论为退行性改变"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00005",
+      "report_id": "RPT00005",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-03-21T07:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "low",
+          "description": "透明隔间腔（cavum septum pellucidum）是正常解剖变异，无症状无需处理"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00006",
+      "report_id": "RPT00006",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-06T22:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "medium",
+          "description": "胸腺退化不全或脂肪浸润是30-40岁人群的正常变异"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00007",
+      "report_id": "RPT00007",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-05-09T01:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "L5-S1椎间盘向后突出，压迫硬膜囊"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00008",
+      "report_id": "RPT00008",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-03-07T07:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "low",
+          "description": "透明隔间腔（cavum septum pellucidum）是正常解剖变异，无症状无需处理"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00009",
+      "report_id": "RPT00009",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-12T15:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "medium",
+          "description": "胸腺退化不全或脂肪浸润是30-40岁人群的正常变异"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00010",
+      "report_id": "RPT00010",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-03-02T22:50:02.325721",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "low",
+          "description": "主动脉弓部可见钙化斑块，管腔未见明显狭窄"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "total_reviews": 9,
+    "generated_at": "2026-05-22T18:50:02.325721"
+  }
+}

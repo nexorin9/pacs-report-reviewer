@@ -1,0 +1,375 @@
+{
+  "reviews": [
+    {
+      "session_id": "REV00001",
+      "report_id": "RPT00001",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-04T22:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "左上肺野可见一小斑片影，边界模糊"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00002",
+      "report_id": "RPT00002",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-13T21:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "low",
+          "description": "肝右叶可见一枚类圆形低密度影，直径约8mm"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00003",
+      "report_id": "RPT00003",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-05-01T07:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "high",
+          "description": "双侧肺门可见轻度肿大淋巴结，最大短径约10mm"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00004",
+      "report_id": "RPT00004",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-06T13:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "high",
+          "description": "双侧基底节区可见多发点状低密度影，边界清楚"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00005",
+      "report_id": "RPT00005",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-04-29T14:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "L5-S1椎间盘向后突出，压迫硬膜囊"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00006",
+      "report_id": "RPT00006",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-04-27T10:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "high",
+          "description": "双侧肺门可见轻度肿大淋巴结，最大短径约10mm"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00007",
+      "report_id": "RPT00007",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-19T07:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "L2椎体可见片状异常信号，T1WI低信号，T2WI高信号"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00008",
+      "report_id": "RPT00008",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-21T20:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "L5-S1椎间盘向后突出，压迫硬膜囊"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00009",
+      "report_id": "RPT00009",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-22T03:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "high",
+          "description": "左侧颞叶可见一类圆形低密度影，边界模糊，直径约12mm"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00010",
+      "report_id": "RPT00010",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-05-18T06:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "omission",
+          "severity": "medium",
+          "description": "右肺中叶可见一枚磨玻璃密度小结节，边界清楚，直径约5mm"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00011",
+      "report_id": "RPT00011",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-05-19T01:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到胰头部肿块、胆总管截断、肝多发转移灶，结论为囊肿"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00012",
+      "report_id": "RPT00012",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-04-25T14:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到椎体形态不规则、多发异常信号、增强不均匀强化、椎旁软组织肿胀，结论为退行性改变"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00013",
+      "report_id": "RPT00013",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-02T04:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到椎体形态不规则、多发异常信号、增强不均匀强化、椎旁软组织肿胀，结论为退行性改变"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00014",
+      "report_id": "RPT00014",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-02T22:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到胰头部肿块、胆总管截断、肝多发转移灶，结论为囊肿"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00015",
+      "report_id": "RPT00015",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-15T08:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到右侧颞叶高密度影伴水肿，中线偏移，但结论为未见异常"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00016",
+      "report_id": "RPT00016",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-15T15:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "high",
+          "description": "描述提到大片状影、边界模糊、肋膈角变钝，提示炎症或胸腔积液，结论为陈旧性结核"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00017",
+      "report_id": "RPT00017",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-09T11:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "high",
+          "description": "描述提到大片状影、边界模糊、肋膈角变钝，提示炎症或胸腔积液，结论为陈旧性结核"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00018",
+      "report_id": "RPT00018",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-08T21:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "contradiction",
+          "severity": "critical",
+          "description": "描述提到右侧颞叶高密度影伴水肿，中线偏移，但结论为未见异常"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00019",
+      "report_id": "RPT00019",
+      "reviewer_id": "S001",
+      "reviewer_name": "周主任",
+      "created_at": "2026-05-21T07:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "medium",
+          "description": "胸腺退化不全或脂肪浸润是30-40岁人群的正常变异"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00020",
+      "report_id": "RPT00020",
+      "reviewer_id": "S002",
+      "reviewer_name": "吴副主任",
+      "created_at": "2026-05-19T21:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "low",
+          "description": "小于10mm的椎体血管瘤是常见良性病变，无症状无需处理"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00021",
+      "report_id": "RPT00021",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-13T12:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "low",
+          "description": "小于15mm的肾囊肿通常是单纯性囊肿，无症状可观察"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00022",
+      "report_id": "RPT00022",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-16T21:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "medium",
+          "description": "胸腺退化不全或脂肪浸润是30-40岁人群的正常变异"
+        }
+      ]
+    },
+    {
+      "session_id": "REV00023",
+      "report_id": "RPT00023",
+      "reviewer_id": "S003",
+      "reviewer_name": "郑主任",
+      "created_at": "2026-05-22T11:59:57.640015",
+      "decision": "adopted",
+      "findings": [
+        {
+          "type": "normal_variant",
+          "severity": "medium",
+          "description": "胸腺退化不全或脂肪浸润是30-40岁人群的正常变异"
+        }
+      ]
+    },
+    {
+      "session_id": "SES_8_20260522183955",
+      "report_id": "RPT00001",
+      "reviewer_id": "S001",
+      "reviewer_name": "Senior Reviewer",
+      "created_at": "2026-05-22T18:39:55.824913",
+      "updated_at": "2026-05-22T18:39:55.824913",
+      "status": "adopted",
+      "annotations": [
+        {
+          "annotation_id": "ANN_8_20260522183955",
+          "report_id": "RPT00001",
+          "reviewer_id": "S001",
+          "reviewer_name": "Senior Reviewer",
+          "created_at": "2026-05-22T18:39:55.824913",
+          "location_start": 0,
+          "location_end": 76,
+          "annotation_text": "Test review comment",
+          "category": "omission",
+          "severity": "high",
+          "comment": "Test review comment",
+          "reference": "Auto-generated review for RPT00001"
+        }
+      ],
+      "final_decision": "adopted"
+    }
+  ]
+}

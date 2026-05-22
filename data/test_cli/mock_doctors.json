@@ -1,0 +1,54 @@
+{
+  "junior_doctors": [
+    {
+      "doctor_id": "D001",
+      "name": "李明",
+      "department": "影像科",
+      "level": "住院医师"
+    },
+    {
+      "doctor_id": "D002",
+      "name": "王芳",
+      "department": "影像科",
+      "level": "住院医师"
+    },
+    {
+      "doctor_id": "D003",
+      "name": "张伟",
+      "department": "影像科",
+      "level": "主治医师"
+    },
+    {
+      "doctor_id": "D004",
+      "name": "刘静",
+      "department": "影像科",
+      "level": "住院医师"
+    },
+    {
+      "doctor_id": "D005",
+      "name": "陈刚",
+      "department": "影像科",
+      "level": "住院医师"
+    }
+  ],
+  "senior_doctors": [
+    {
+      "doctor_id": "S001",
+      "name": "周主任",
+      "department": "影像科",
+      "level": "主任医师"
+    },
+    {
+      "doctor_id": "S002",
+      "name": "吴副主任",
+      "department": "影像科",
+      "level": "副主任医师"
+    },
+    {
+      "doctor_id": "S003",
+      "name": "郑主任",
+      "department": "影像科",
+      "level": "主任医师"
+    }
+  ]
+}

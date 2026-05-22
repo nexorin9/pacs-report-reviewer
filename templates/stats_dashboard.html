@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}统计看板 - PACS报告评审系统{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-card {
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+    }
+    .stat-card.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .stat-card.success {
+        background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    }
+    .stat-card.warning {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .stat-card.info {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    .stat-card h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    .stat-card p {
+        font-size: 0.9rem;
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+    .chart-container {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        margin-bottom: 20px;
+    }
+    .chart-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c5e8a;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    .filter-bar {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .filter-bar .form-group {
+        margin-bottom: 0;
+    }
+    .high-risk-badge {
+        background-color: #dc3545;
+        color: white;
+        padding: 3px 8px;
+        border-radius: 3px;
+        font-size: 0.75rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2><i class="bi bi-bar-chart"></i> 统计看板</h2>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-secondary active" id="btnMonth">本月</button>
+                <button type="button" class="btn btn-outline-secondary" id="btnQuarter">本季度</button>
+                <button type="button" class="btn btn-outline-secondary" id="btnYear">本年</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="form-group">
+            <label class="form-label small fw-bold">时间范围</label>
+            <select class="form-select" id="timeRange">
+                <option value="month" selected>本月</option>
+                <option value="quarter">本季度</option>
+                <option value="year">本年</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label small fw-bold">检查类型</label>
+            <select class="form-select" id="modalityFilter">
+                <option value="all">全部</option>
+                <option value="CT">CT</option>
+                <option value="MR">MR</option>
+                <option value="DR">DR</option>
+                <option value="XR">XR</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label small fw-bold">科室</label>
+            <select class="form-select" id="departmentFilter">
+                <option value="all">全部</option>
+                <option value="放射科">放射科</option>
+                <option value="神经内科">神经内科</option>
+                <option value="骨科">骨科</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-card primary">
+                <h3 id="totalReports">{{ total_reports }}</h3>
+                <p><i class="bi bi-file-earmark-text"></i> 总报告数</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card success">
+                <h3 id="revisionRate">{{ "%.1f"|format(revision_rate) }}%</h3>
+                <p><i class="bi bi-arrow-repeat"></i> 修订率</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card warning">
+                <h3 id="adoptionRate">{{ "%.1f"|format(adoption_rate) }}%</h3>
+                <p><i class="bi bi-check2-all"></i> 采纳率</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card info">
+                <h3 id="valueScore">{{ value_score|int }}</h3>
+                <p><i class="bi bi-star-fill"></i> 评审价值</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title"><i class="bi bi-bar-chart-fill"></i> 医师漏诊率排名</div>
+                <canvas id="reviewerChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title"><i class="bi bi-pie-chart-fill"></i> 检查类型分布</div>
+                <canvas id="modalityChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title"><i class="bi bi-gauge"></i> 漏诊率仪表盘</div>
+                <canvas id="gaugeChart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title"><i class="bi bi-exclamation-triangle-fill"></i> 高风险医师</div>
+                <div id="highRiskPanel">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>医师</th>
+                                <th>报告数</th>
+                                <th>漏诊数</th>
+                                <th>漏诊率</th>
+                                <th>风险等级</th>
+                            </tr>
+                        </thead>
+                        <tbody id="highRiskTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">暂无高风险数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+    let reviewerChart, modalityChart, gaugeChart;
+
+    function renderStats() {
+        // Render high risk table
+        const tbody = document.getElementById('highRiskTableBody');
+        tbody.innerHTML = `{{ high_risk_rows|safe }}`;
+    }
+
+    function initCharts() {
+        {{ bar_script|safe }}
+
+        {{ pie_script|safe }}
+
+        {{ gauge_script|safe }}
+    }
+
+    // Initialize
+    renderStats();
+    initCharts();
+
+    // Time range filter handlers
+    document.querySelectorAll('.filter-bar select').forEach(select => {
+        select.addEventListener('change', function() {
+            console.log('Filter changed:', this.id, this.value);
+        });
+    });
+</script>{% endblock %}

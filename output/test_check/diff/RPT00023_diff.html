@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报告Diff视图 - PACS报告评审系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5e8a;
+            --secondary-color: #5a9bd4;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --light-bg: #f8f9fa;
+            --dark-bg: #343a40;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--light-bg);
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 250px;
+            background-color: var(--dark-bg);
+            color: white;
+            padding-top: 20px;
+            overflow-y: auto;
+        }
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin: 5px 10px;
+        }
+        .sidebar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .sidebar .nav-link.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: white;
+            border-bottom: 2px solid var(--light-bg);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .badge-category {
+            background-color: var(--secondary-color);
+        }
+        .diff-added {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .diff-removed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .diff-modified {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+    
+<style>
+    .diff-container {
+        display: flex;
+        gap: 20px;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 14px;
+    }
+    .diff-panel {
+        flex: 1;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    .diff-header {
+        background-color: #f8f9fa;
+        padding: 10px 15px;
+        border-bottom: 1px solid #dee2e6;
+        font-weight: 600;
+    }
+    .diff-header.original {
+        background-color: #f8d7da;
+    }
+    .diff-header.revised {
+        background-color: #d4edda;
+    }
+    .diff-body {
+        padding: 0;
+        max-height: 600px;
+        overflow-y: auto;
+    }
+    .diff-line {
+        display: flex;
+        padding: 2px 15px;
+        border-bottom: 1px solid #f0f0f0;
+        min-height: 24px;
+    }
+    .diff-line:hover {
+        background-color: #f8f9fa;
+    }
+    .line-number {
+        width: 50px;
+        color: #999;
+        text-align: right;
+        padding-right: 15px;
+        user-select: none;
+        flex-shrink: 0;
+    }
+    .line-content {
+        flex: 1;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+    .change-type-badge {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 3px;
+        margin-left: 10px;
+    }
+    .filter-panel {
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .filter-panel .form-check {
+        margin-bottom: 5px;
+    }
+    .report-meta {
+        background-color: white;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+    }
+</style>
+
+</head>
+<body>
+    <nav class="sidebar d-none d-md-block">
+        <h4 class="text-center mb-4">
+            <i class="bi bi-clipboard-check"></i> PACS评审
+        </h4>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link " href="index.html">
+                    <i class="bi bi-list-ul"></i> 报告列表
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="stats.html">
+                    <i class="bi bi-bar-chart"></i> 统计看板
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " href="review_history.html">
+                    <i class="bi bi-clock-history"></i> 评审历史
+                </a>
+            </li>
+        </ul>
+        <hr class="bg-secondary mx-3">
+        <div class="px-3 mt-3">
+            <small class="text-muted">系统信息</small>
+            <div class="mt-2">
+                <small class="text-muted">版本: 1.0.0</small>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2><i class="bi bi-file-diff"></i> 报告差异视图</h2>
+        </div>
+        <div class="col-auto">
+            <a href="index.html" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> 返回列表
+            </a>
+        </div>
+    </div>
+
+    <div class="report-meta">
+        <div class="row">
+            <div class="col-md-3">
+                <strong>报告ID:</strong> <span id="reportId">-</span>
+            </div>
+            <div class="col-md-3">
+                <strong>患者ID:</strong> <span id="patientId">-</span>
+            </div>
+            <div class="col-md-3">
+                <strong>检查类型:</strong> <span id="modality">-</span>
+            </div>
+            <div class="col-md-3">
+                <strong>报告时间:</strong> <span id="reportDate">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="filter-panel">
+                <h6><i class="bi bi-funnel"></i> 差异筛选</h6>
+                <div class="form-check">
+                    <input class="form-check-input filter-change" type="checkbox" value="all" id="filterAll" checked>
+                    <label class="form-check-label" for="filterAll">全部</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-change" type="checkbox" value="new_finding" id="filterNew">
+                    <label class="form-check-label" for="filterNew">
+                        <span class="badge bg-success">新增</span> 新增发现
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-change" type="checkbox" value="deleted_finding" id="filterDeleted">
+                    <label class="form-check-label" for="filterDeleted">
+                        <span class="badge bg-danger">删除</span> 删除发现
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-change" type="checkbox" value="conclusion_fix" id="filterConclusion">
+                    <label class="form-check-label" for="filterConclusion">
+                        <span class="badge bg-warning">修正</span> 结论修正
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-change" type="checkbox" value="data_fix" id="filterData">
+                    <label class="form-check-label" for="filterData">
+                        <span class="badge bg-info">数据</span> 数据修正
+                    </label>
+                </div>
+                <hr>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="foldUnchanged" checked>
+                    <label class="form-check-label" for="foldUnchanged">折叠未变更段落</label>
+                </div>
+            </div>
+
+            <div class="filter-panel">
+                <h6><i class="bi bi-info-circle"></i> 变更统计</h6>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>新增发现:</span>
+                    <span class="badge bg-success" id="statNew">0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>删除发现:</span>
+                    <span class="badge bg-danger" id="statDeleted">0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>结论修正:</span>
+                    <span class="badge bg-warning" id="statConclusion">0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>数据修正:</span>
+                    <span class="badge bg-info" id="statData">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="diff-container">
+                <div class="diff-panel">
+                    <div class="diff-header original">
+                        <i class="bi bi-file-text"></i> 初报（低年资医师）
+                    </div>
+                    <div class="diff-body" id="originalContent">
+                        <!-- Original content will be inserted here -->
+                    </div>
+                </div>
+                <div class="diff-panel">
+                    <div class="diff-header revised">
+                        <i class="bi bi-file-text-fill"></i> 修订版（高年资医师）
+                    </div>
+                    <div class="diff-body" id="revisedContent">
+                        <!-- Revised content will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sample diff data - in real usage this would be populated from the server
+    const diffData = {
+        reportId: "RPT001",
+        patientId: "PAT001",
+        modality: "CT",
+        reportDate: "2026-05-15",
+        originalReport: {
+            description: "颅脑CT平扫：\n\n脑实质内未见明显异常密度影。\n脑室系统形态、大小正常。\n中线结构居中。\n颅骨骨质完整。\n\n诊断意见：颅脑CT平扫未见明显异常。",
+            conclusion: "颅脑CT平扫未见明显异常。"
+        },
+        revisedReport: {
+            description: "颅脑CT平扫：\n\n脑实质内未见明显异常密度影。\n脑室系统形态、大小正常。\n中线结构居中。\n左侧基底节区可见点状高密度影，疑为陈旧性腔隙性脑梗死。\n颅骨骨质完整。\n\n诊断意见：左侧基底节区陈旧性腔隙性脑梗死。",
+            conclusion: "左侧基底节区陈旧性腔隙性脑梗死。"
+        },
+        changes: [
+            {
+                type: "new_finding",
+                section: "description",
+                original: "",
+                revised: "左侧基底节区可见点状高密度影，疑为陈旧性腔隙性脑梗死。",
+                lineStart: 5,
+                lineEnd: 5
+            },
+            {
+                type: "conclusion_fix",
+                section: "conclusion",
+                original: "颅脑CT平扫未见明显异常。",
+                revised: "左侧基底节区陈旧性腔隙性脑梗死。",
+                lineStart: 10,
+                lineEnd: 10
+            }
+        ]
+    };
+
+    function renderDiff() {
+        // Render original content
+        const originalContent = document.getElementById('originalContent');
+        const originalLines = diffData.originalReport.description.split('\n');
+        let originalHtml = '';
+        originalLines.forEach((line, index) => {
+            const changeType = diffData.changes.find(c =>
+                c.type === 'deleted_finding' && c.lineStart <= index + 1 && c.lineEnd >= index + 1
+            );
+            const className = changeType ? 'diff-removed' : '';
+            originalHtml += `<div class="diff-line ${className}">
+                <span class="line-number">${index + 1}</span>
+                <span class="line-content">${escapeHtml(line)}</span>
+            </div>`;
+        });
+        originalContent.innerHTML = originalHtml;
+
+        // Render revised content
+        const revisedContent = document.getElementById('revisedContent');
+        const revisedLines = diffData.revisedReport.description.split('\n');
+        let revisedHtml = '';
+        revisedLines.forEach((line, index) => {
+            const changeType = diffData.changes.find(c =>
+                c.type === 'new_finding' && c.lineStart <= index + 1 && c.lineEnd >= index + 1
+            );
+            const className = changeType ? 'diff-added' : '';
+            revisedHtml += `<div class="diff-line ${className}">
+                <span class="line-number">${index + 1}</span>
+                <span class="line-content">${escapeHtml(line)}</span>
+            </div>`;
+        });
+        revisedContent.innerHTML = revisedHtml;
+
+        // Update stats
+        document.getElementById('reportId').textContent = diffData.reportId;
+        document.getElementById('patientId').textContent = diffData.patientId;
+        document.getElementById('modality').textContent = diffData.modality;
+        document.getElementById('reportDate').textContent = diffData.reportDate;
+
+        document.getElementById('statNew').textContent = diffData.changes.filter(c => c.type === 'new_finding').length;
+        document.getElementById('statDeleted').textContent = diffData.changes.filter(c => c.type === 'deleted_finding').length;
+        document.getElementById('statConclusion').textContent = diffData.changes.filter(c => c.type === 'conclusion_fix').length;
+        document.getElementById('statData').textContent = diffData.changes.filter(c => c.type === 'data_fix').length;
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Initialize
+    renderDiff();
+
+    // Filter handlers
+    document.querySelectorAll('.filter-change').forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            if (this.value === 'all' && this.checked) {
+                document.querySelectorAll('.filter-change:not(#filterAll)').forEach(cb => cb.checked = false);
+            } else if (this.checked) {
+                document.getElementById('filterAll').checked = false;
+            }
+        });
+    });
+</script>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+
+{% block title %}评审历史 - PACS报告评审系统{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #dee2e6;
+    }
+    .timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+    }
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -24px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #4facfe;
+        border: 2px solid white;
+        box-shadow: 0 0 0 2px #4facfe;
+    }
+    .timeline-item.adopted::before {
+        background: #28a745;
+        box-shadow: 0 0 0 2px #28a745;
+    }
+    .timeline-item.rejected::before {
+        background: #dc3545;
+        box-shadow: 0 0 0 2px #dc3545;
+    }
+    .timeline-item.pending::before {
+        background: #ffc107;
+        box-shadow: 0 0 0 2px #ffc107;
+    }
+    .timeline-card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        margin-left: 10px;
+    }
+    .timeline-card .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        border: none;
+        background: none;
+        margin-bottom: 10px;
+    }
+    .timeline-card .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #2c5e8a;
+        margin: 0;
+    }
+    .timeline-card .card-meta {
+        font-size: 0.85rem;
+        color: #6c757d;
+    }
+    .timeline-card .card-body {
+        padding: 10px 0;
+        border-top: 1px solid #f0f0f0;
+    }
+    .timeline-card .reviewer-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .reviewer-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+    }
+    .status-badge {
+        padding: 3px 10px;
+        border-radius: 15px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .status-badge.adopted {
+        background: #d4edda;
+        color: #155724;
+    }
+    .status-badge.rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    .status-badge.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    .filter-bar {
+        background-color: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col">
+            <h2><i class="bi bi-clock-history"></i> 评审历史</h2>
+        </div>
+        <div class="col-auto">
+            <div class="btn-group" role="group">
+                <button type="button" class="btn btn-outline-secondary active" data-filter="all">全部</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="adopted">已采纳</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="rejected">已驳回</button>
+                <button type="button" class="btn btn-outline-secondary" data-filter="pending">待处理</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <div class="form-group">
+            <label class="form-label small fw-bold">报告ID</label>
+            <input type="text" class="form-control" id="reportIdFilter" placeholder="输入报告ID">
+        </div>
+        <div class="form-group">
+            <label class="form-label small fw-bold">医师</label>
+            <select class="form-select" id="reviewerFilter">
+                <option value="all">全部</option>
+                <option value="R01">李明</option>
+                <option value="R02">王芳</option>
+                <option value="R03">张伟</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label small fw-bold">时间范围</label>
+            <select class="form-select" id="dateRangeFilter">
+                <option value="all">全部</option>
+                <option value="week">最近一周</option>
+                <option value="month">最近一月</option>
+                <option value="quarter">最近一季度</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label small fw-bold">&nbsp;</label>
+            <button class="btn btn-primary" id="applyFilter">
+                <i class="bi bi-search"></i> 筛选
+            </button>
+        </div>
+    </div>
+
+    <div class="timeline" id="reviewTimeline">
+        <!-- Timeline items will be dynamically inserted here -->
+    </div>
+
+    <div class="text-center mt-4" id="loadingIndicator" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">加载中...</span>
+        </div>
+    </div>
+
+    <div class="text-center mt-4" id="emptyState" style="display: none;">
+        <i class="bi bi-inbox" style="font-size: 3rem; color: #ccc;"></i>
+        <p class="text-muted mt-2">暂无评审记录</p>
+    </div>
+</div>
+
+<script>
+    // Sample review history data - in real usage this would be populated from the server
+    const reviewHistoryData = [
+        {
+            reportId: "RPT001",
+            patientId: "PAT001",
+            modality: "CT",
+            reviewer: "王芳",
+            reviewerId: "R02",
+            status: "adopted",
+            timestamp: "2026-05-22 10:30:00",
+            originalReport: "颅脑CT平扫未见明显异常。",
+            revisedReport: "左侧基底节区陈旧性腔隙性脑梗死。",
+            reviewComment: "漏诊左侧基底节区陈旧性腔隙性脑梗死，建议加强基底节区阅读训练。"
+        },
+        {
+            reportId: "RPT002",
+            patientId: "PAT002",
+            modality: "MR",
+            reviewer: "张伟",
+            reviewerId: "R03",
+            status: "rejected",
+            timestamp: "2026-05-22 09:15:00",
+            originalReport: "胸椎MR平扫未见明显异常。",
+            revisedReport: "胸椎MR平扫：胸7-8椎间盘向后突出，压迫硬膜囊。",
+            reviewComment: "初报正确，复阅后认为无需修订。报告医师已正确识别正常变异。"
+        },
+        {
+            reportId: "RPT003",
+            patientId: "PAT003",
+            modality: "DR",
+            reviewer: "李明",
+            reviewerId: "R01",
+            status: "pending",
+            timestamp: "2026-05-22 08:45:00",
+            originalReport: "胸部正侧位片：双肺纹理清晰，心影形态正常。",
+            revisedReport: "",
+            reviewComment: ""
+        },
+        {
+            reportId: "RPT004",
+            patientId: "PAT004",
+            modality: "CT",
+            reviewer: "王芳",
+            reviewerId: "R02",
+            status: "adopted",
+            timestamp: "2026-05-21 16:20:00",
+            originalReport: "腹部CT平扫：肝脏形态正常，密度均匀。",
+            revisedReport: "腹部CT平扫：肝脏形态正常，密度均匀，肝S6段可见一小囊肿，直径约8mm。",
+            reviewComment: "漏诊肝囊肿，建议报告中描述所有阳性发现。"
+        },
+        {
+            reportId: "RPT005",
+            patientId: "PAT005",
+            modality: "CT",
+            reviewer: "李明",
+            reviewerId: "R01",
+            status: "adopted",
+            timestamp: "2026-05-21 14:00:00",
+            originalReport: "颅脑CT：脑实质内未见异常密度影，中线结构居中。",
+            revisedReport: "颅脑CT：脑实质内未见异常密度影，中线结构居中。左侧颞部颅骨内板下可见梭形高密度影，考虑硬膜下血肿，建议进一步检查。",
+            reviewComment: "紧急发现！患者需立即就诊。已联系开单医生。"
+        }
+    ];
+
+    function getStatusLabel(status) {
+        const labels = {
+            'adopted': '已采纳',
+            'rejected': '已驳回',
+            'pending': '待处理'
+        };
+        return labels[status] || status;
+    }
+
+    function getInitials(name) {
+        return name.split('').slice(0, 2).join('');
+    }
+
+    function renderTimeline(filter = 'all') {
+        const timeline = document.getElementById('reviewTimeline');
+        const filteredData = filter === 'all'
+            ? reviewHistoryData
+            : reviewHistoryData.filter(item => item.status === filter);
+
+        if (filteredData.length === 0) {
+            timeline.innerHTML = '';
+            document.getElementById('emptyState').style.display = 'block';
+            return;
+        }
+
+        document.getElementById('emptyState').style.display = 'none';
+        timeline.innerHTML = filteredData.map(item => `
+            <div class="timeline-item ${item.status}">
+                <div class="timeline-card">
+                    <div class="card-header">
+                        <div>
+                            <span class="card-title">${item.reportId}</span>
+                            <span class="card-meta ms-2">${item.patientId} | ${item.modality}</span>
+                        </div>
+                        <span class="status-badge ${item.status}">${getStatusLabel(item.status)}</span>
+                    </div>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">${getInitials(item.reviewer)}</div>
+                        <div>
+                            <div class="fw-bold">${item.reviewer}</div>
+                            <div class="small text-muted">${item.timestamp}</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="small text-muted mb-1">初报</div>
+                                <div class="p-2 bg-light rounded">${item.originalReport || '(无)'}</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="small text-muted mb-1">修订</div>
+                                <div class="p-2 bg-light rounded">${item.revisedReport || '(无)'}</div>
+                            </div>
+                        </div>
+                        ${item.reviewComment ? `
+                            <div class="mt-2">
+                                <div class="small text-muted">评审意见</div>
+                                <div class="p-2 border-start border-primary">${item.reviewComment}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Initialize
+    renderTimeline();
+
+    // Filter button handlers
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            renderTimeline(this.dataset.filter);
+        });
+    });
+
+    // Apply filter button
+    document.getElementById('applyFilter').addEventListener('click', function() {
+        // In real usage, this would trigger a filtered data fetch
+        console.log('Filters applied:', {
+            reportId: document.getElementById('reportIdFilter').value,
+            reviewer: document.getElementById('reviewerFilter').value,
+            dateRange: document.getElementById('dateRangeFilter').value
+        });
+    });
+</script>
+{% endblock %}
